@@ -34,7 +34,9 @@ const EditNoteModal = ({
 }: Props) => {
   const [title, setTitle] = useState(note.title);
   const [content, setContent] = useState(note.content);
-  const [bgColor, setBgColor] = useState<BackgroundColor>(BackgroundColor.BLUE);
+  const [bgColor, setBgColor] = useState<BackgroundColor>(
+    note.background_color
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -52,7 +54,7 @@ const EditNoteModal = ({
       await onEdit(note.id, {
         title,
         content,
-        background_color: bgColor.toUpperCase() as keyof typeof NOTE_BG_COLOR_MAP,
+        background_color: bgColor as keyof typeof NOTE_BG_COLOR_MAP,
       });
 
       onClose();
